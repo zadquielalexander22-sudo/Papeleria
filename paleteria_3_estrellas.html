@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MicroAdmin Mongo — Paletería 3 Estrellas</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --verde-oscuro: #1a5c2a;
+    --verde-medio: #2d7a3a;
+    --verde-claro: #3d9648;
+    --verde-bg: #0f3d1a;
+    --dorado: #f5a623;
+    --dorado-claro: #ffd166;
+    --blanco: #ffffff;
+    --gris-claro: #f8faf8;
+    --gris-texto: #4a5568;
+    --gris-borde: #e2e8f0;
+    --verde-tag: rgba(255,255,255,0.15);
+    --sombra: 0 4px 24px rgba(0,0,0,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--gris-claro);
+    color: #1a202c;
+    scroll-behavior: smooth;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--verde-bg) 0%, var(--verde-oscuro) 60%, var(--verde-medio) 100%);
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .header-left { display: flex; align-items: center; gap: 14px; }
+
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: var(--dorado);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 2px 8px rgba(245,166,35,0.4);
+  }
+
+  .header-title h1 {
+    color: var(--blanco);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  .header-title p {
+    color: rgba(255,255,255,0.65);
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  .badge-python {
+    background: var(--dorado);
+    color: var(--verde-bg);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--blanco);
+    border-bottom: 2px solid var(--gris-borde);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    position: sticky;
+    top: 80px;
+    z-index: 99;
+  }
+
+  nav::-webkit-scrollbar { height: 3px; }
+  nav::-webkit-scrollbar-thumb { background: var(--verde-claro); border-radius: 3px; }
+
+  .nav-btn {
+    padding: 14px 18px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gris-texto);
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+  }
+
+  .nav-btn:hover, .nav-btn.activo {
+    color: var(--verde-oscuro);
+    border-bottom-color: var(--verde-oscuro);
+  }
+
+  /* ── SECCIONES ── */
+  .seccion { display: none; }
+  .seccion.activa { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, var(--verde-bg) 0%, var(--verde-oscuro) 50%, var(--verde-medio) 100%);
+    padding: 80px 40px 60px;
+    text-align: center;
+    color: var(--blanco);
+  }
+
+  .estrellas { font-size: 40px; margin-bottom: 24px; letter-spacing: 8px; }
+
+  .hero h2 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+  }
+
+  .hero h2 span { color: var(--dorado); display: block; }
+
+  .hero p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.8);
+    max-width: 600px;
+    margin: 20px auto 36px;
+    line-height: 1.7;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 50px;
+  }
+
+  .tag {
+    background: var(--verde-tag);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--blanco);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    backdrop-filter: blur(4px);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 20px 12px;
+    backdrop-filter: blur(8px);
+  }
+
+  .stat-num {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--dorado);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+    margin-top: 6px;
+    line-height: 1.3;
+  }
+
+  /* ── CONTENIDO GENERAL ── */
+  .contenido { max-width: 1000px; margin: 0 auto; padding: 48px 24px; }
+
+  .seccion-titulo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--gris-borde);
+  }
+
+  .num-circle {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blanco);
+    font-weight: 800;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .seccion-titulo h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--verde-oscuro);
+  }
+
+  .seccion-titulo p {
+    font-size: 13px;
+    color: var(--gris-texto);
+    margin-top: 2px;
+  }
+
+  .texto-cuerpo {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #2d3748;
+    margin-bottom: 20px;
+  }
+
+  /* ── CARDS ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .card {
+    background: var(--blanco);
+    border: 1px solid var(--gris-borde);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--sombra);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
+
+  .card-icon { font-size: 28px; margin-bottom: 12px; }
+  .card h3 { font-size: 15px; font-weight: 700; color: var(--verde-oscuro); margin-bottom: 8px; }
+  .card p { font-size: 13px; color: var(--gris-texto); line-height: 1.6; }
+
+  /* ── TABLA ── */
+  .tabla-wrapper {
+    background: var(--blanco);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    margin-top: 24px;
+    overflow-x: auto;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+  thead { background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio)); }
+  thead th { color: var(--blanco); padding: 14px 16px; text-align: left; font-weight: 600; }
+
+  tbody tr:nth-child(even) { background: #f0f9f1; }
+  tbody tr:hover { background: #e6f4e8; }
+  tbody td { padding: 12px 16px; color: #2d3748; border-bottom: 1px solid var(--gris-borde); }
+
+  .check { color: #22c55e; font-weight: 700; }
+  .opcional { color: #94a3b8; }
+  .ventaja-mongo { color: var(--verde-claro); font-weight: 600; }
+  .ventaja-sql { color: #3b82f6; font-weight: 600; }
+
+  /* ── CÓDIGO ── */
+  .codigo-bloque {
+    background: #0f1117;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 20px;
+    overflow-x: auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    position: relative;
+  }
+
+  .codigo-label {
+    position: absolute;
+    top: 12px; right: 16px;
+    background: var(--verde-claro);
+    color: var(--blanco);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  .codigo-titulo {
+    color: #6b7280;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+
+  pre {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #e2e8f0;
+    white-space: pre-wrap;
+  }
+
+  .py-comment { color: #6b7280; }
+  .py-keyword { color: #c792ea; }
+  .py-string { color: #c3e88d; }
+  .py-func { color: #82aaff; }
+  .py-class { color: #ffcb6b; }
+  .py-var { color: #f07178; }
+  .py-num { color: #f78c6c; }
+
+  /* ── ARQUITECTURA ── */
+  .arquitectura {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin: 28px 0;
+  }
+
+  .arq-layer {
+    background: var(--blanco);
+    border: 2px solid var(--gris-borde);
+    border-radius: 12px;
+    padding: 18px 32px;
+    text-align: center;
+    width: 320px;
+    box-shadow: var(--sombra);
+    position: relative;
+  }
+
+  .arq-layer.verde { border-color: var(--verde-claro); background: #f0f9f1; }
+  .arq-layer h4 { font-size: 14px; font-weight: 700; color: var(--verde-oscuro); }
+  .arq-layer p { font-size: 12px; color: var(--gris-texto); margin-top: 4px; }
+  .arq-layer .emoji { font-size: 24px; margin-bottom: 6px; }
+
+  .arq-flecha {
+    color: var(--verde-claro);
+    font-size: 22px;
+    line-height: 1;
+    padding: 4px 0;
+  }
+
+  /* ── PIPELINE ── */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 28px 0;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .pipe-step {
+    background: var(--blanco);
+    border: 2px solid var(--verde-claro);
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: center;
+    min-width: 100px;
+    flex-shrink: 0;
+  }
+
+  .pipe-step .pipe-icon { font-size: 20px; }
+  .pipe-step .pipe-name { font-size: 11px; font-weight: 700; color: var(--verde-oscuro); margin-top: 4px; }
+  .pipe-step .pipe-desc { font-size: 10px; color: var(--gris-texto); margin-top: 2px; }
+  .pipe-arrow { color: var(--verde-claro); font-size: 18px; padding: 0 4px; flex-shrink: 0; }
+
+  /* ── COLECCIONES ── */
+  .col-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .col-card {
+    background: var(--blanco);
+    border: 1px solid var(--gris-borde);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+  }
+
+  .col-header {
+    background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio));
+    padding: 14px 16px;
+    color: var(--blanco);
+  }
+
+  .col-header h3 { font-size: 14px; font-weight: 700; }
+
+  .col-field {
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--gris-borde);
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+
+  .col-field:last-child { border-bottom: none; }
+  .field-name { color: var(--verde-oscuro); font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+  .field-type { color: var(--gris-texto); font-style: italic; }
+
+  /* ── CRUD ── */
+  .crud-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+
+  .crud-tab {
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: 2px solid;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    transition: all 0.2s;
+    background: var(--blanco);
+  }
+
+  .crud-tab.create { border-color: #22c55e; color: #22c55e; }
+  .crud-tab.read   { border-color: #3b82f6; color: #3b82f6; }
+  .crud-tab.update { border-color: #f59e0b; color: #f59e0b; }
+  .crud-tab.delete { border-color: #ef4444; color: #ef4444; }
+
+  .crud-tab.create.activo { background: #22c55e; color: var(--blanco); }
+  .crud-tab.read.activo   { background: #3b82f6; color: var(--blanco); }
+  .crud-tab.update.activo { background: #f59e0b; color: var(--blanco); }
+  .crud-tab.delete.activo { background: #ef4444; color: var(--blanco); }
+
+  .crud-content { display: none; }
+  .crud-content.activo { display: block; }
+
+  /* ── MÓDULOS ── */
+  .modulos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .modulo-card {
+    background: var(--blanco);
+    border-left: 4px solid var(--verde-claro);
+    border-radius: 0 12px 12px 0;
+    padding: 20px 24px;
+    box-shadow: var(--sombra);
+  }
+
+  .modulo-card h3 { font-size: 15px; font-weight: 700; color: var(--verde-oscuro); margin-bottom: 8px; }
+  .modulo-card p { font-size: 13px; color: var(--gris-texto); line-height: 1.6; }
+
+  /* ── PRUEBAS ── */
+  .resultado-ok {
+    background: #f0fdf4;
+    color: #16a34a;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 12px;
+  }
+
+  /* ── PASOS ── */
+  .pasos-lista { margin-top: 20px; }
+
+  .paso {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px;
+    background: var(--blanco);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border: 1px solid var(--gris-borde);
+  }
+
+  .paso-num {
+    width: 32px; height: 32px;
+    background: var(--verde-oscuro);
+    color: var(--blanco);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .paso h4 { font-size: 14px; font-weight: 700; color: var(--verde-oscuro); }
+  .paso p { font-size: 12px; color: var(--gris-texto); margin-top: 3px; font-family: 'JetBrains Mono', monospace; }
+
+  .badge-req {
+    display: inline-block;
+    background: #dcfce7;
+    color: #16a34a;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+  }
+
+  .badge-opt {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+  }
+
+  /* ── CONCLUSIONES ── */
+  .concl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .concl-card {
+    background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio));
+    border-radius: 12px;
+    padding: 24px;
+    color: var(--blanco);
+  }
+
+  .concl-card .icon { font-size: 28px; margin-bottom: 12px; }
+  .concl-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .concl-card p { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--verde-bg);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  footer strong { color: var(--dorado); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    header { padding: 12px 16px; }
+    .hero h2 { font-size: 28px; }
+    .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    .contenido { padding: 32px 16px; }
+    nav { padding: 0 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <div class="logo-icon">🍦</div>
+    <div class="header-title">
+      <h1>MicroAdmin Mongo — Paletería 3 Estrellas</h1>
+      <p>CECyTEM · Grupo 403 · 4.º Semestre · Programación · Jun 2026</p>
+    </div>
+  </div>
+  <div class="badge-python">Python + MongoDB</div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <button class="nav-btn activo" onclick="mostrar('contexto', this)">📍 Contexto</button>
+  <button class="nav-btn" onclick="mostrar('proyecto', this)">📋 Proyecto</button>
+  <button class="nav-btn" onclick="mostrar('comparacion', this)">⚖️ Comparación</button>
+  <button class="nav-btn" onclick="mostrar('mongodb', this)">🍃 MongoDB</button>
+  <button class="nav-btn" onclick="mostrar('colecciones', this)">🗂️ Colecciones</button>
+  <button class="nav-btn" onclick="mostrar('crud', this)">⚙️ CRUD</button>
+  <button class="nav-btn" onclick="mostrar('agregacion', this)">📊 Agregación</button>
+  <button class="nav-btn" onclick="mostrar('python', this)">🐍 Python</button>
+  <button class="nav-btn" onclick="mostrar('sistema', this)">💻 Sistema</button>
+  <button class="nav-btn" onclick="mostrar('pruebas', this)">✅ Pruebas</button>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 0: HERO (solo en contexto) -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="sec-contexto" class="seccion activa">
+  <div class="hero">
+    <div class="estrellas">⭐⭐⭐</div>
+    <h2>Sistema de Gestión para<span>Paletería 3 Estrellas</span></h2>
+    <p>Informe integral sobre el desarrollo de MicroAdmin Mongo: desde la contextualización comunitaria hasta la implementación técnica con Python y MongoDB.</p>
+    <div class="tags">
+      <span class="tag">🍦 Micronegocio Local</span>
+      <span class="tag">🍃 MongoDB NoSQL</span>
+      <span class="tag">🐍 Python 3.13</span>
+      <span class="tag">🖥️ Tkinter GUI</span>
+      <span class="tag">📦 PyMongo</span>
+      <span class="tag">📊 Reportes Dinámicos</span>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num">5</div><div class="stat-label">Módulos del Sistema</div></div>
+      <div class="stat-card"><div class="stat-num">5</div><div class="stat-label">Colecciones MongoDB</div></div>
+      <div class="stat-card"><div class="stat-num">4</div><div class="stat-label">Operaciones CRUD</div></div>
+      <div class="stat-card"><div class="stat-num">10</div><div class="stat-label">Pruebas Realizadas</div></div>
+      <div class="stat-card"><div class="stat-num" style="font-size:28px">100%</div><div class="stat-label">Pruebas Exitosas</div></div>
+    </div>
+  </div>
+
+  <div class="contenido">
+    <div class="seccion-titulo">
+      <div class="num-circle">1</div>
+      <div>
+        <h2>Contextualización y Sensibilización Comunitaria</h2>
+        <p>El punto de partida: entender la problemática del micronegocio local</p>
+      </div>
+    </div>
+
+    <p class="texto-cuerpo">El proyecto MicroAdmin Mongo surge como una solución tecnológica orientada a resolver las problemáticas operativas de los micronegocios locales, tomando como caso de estudio a la Paletería 3 Estrellas. En muchas comunidades, los pequeños comercios aún dependen de métodos manuales —como libretas o cuadernos— para llevar el control de sus operaciones diarias. Esta práctica tradicional, aunque accesible, genera vulnerabilidades significativas: pérdida de información, errores en el cálculo del inventario, dificultad para rastrear las preferencias de los clientes y una falta general de datos fiables para la toma de decisiones.</p>
+
+    <p class="texto-cuerpo">La sensibilización comunitaria detrás de este proyecto radica en empoderar a los comerciantes locales mediante herramientas tecnológicas modernas y accesibles. Al digitalizar la gestión del negocio, se optimizan los tiempos administrativos, se reduce el desperdicio de productos (gracias a las alertas de stock mínimo) y se mejora la atención al cliente. Este tipo de iniciativas fomenta la competitividad de los micronegocios frente a cadenas más grandes, fortaleciendo la economía local y demostrando que la transformación digital no es exclusiva de las grandes corporaciones.</p>
+
+    <div class="cards-grid">
+      <div class="card"><div class="card-icon">📋</div><h3>Problemática Identificada</h3><p>Control manual genera errores en inventario, pérdida de datos y dificultad para consultar clientes y productos de forma eficiente.</p></div>
+      <div class="card"><div class="card-icon">🎯</div><h3>Objetivo Comunitario</h3><p>Digitalizar la gestión del micronegocio para reducir errores, ahorrar tiempo y proporcionar datos confiables para la toma de decisiones.</p></div>
+      <div class="card"><div class="card-icon">💡</div><h3>Impacto Esperado</h3><p>Eliminar cuadernos de papel, reducir errores operativos, agilizar consultas y generar reportes actualizados en tiempo real.</p></div>
+      <div class="card"><div class="card-icon">👥</div><h3>Beneficiarios</h3><p>Personal administrativo y operativo de la Paletería 3 Estrellas que necesite digitalizar la gestión integral del negocio.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 2: PROYECTO -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="sec-proyecto" class="seccion">
+  <div class="contenido">
+    <div class="seccion-titulo">
+      <div class="num-circle">2</div>
+      <div>
+        <h2>Análisis Inicial del Tipo de Proyecto</h2>
+        <p>Clasificación, alcance y arquitectura del sistema</p>
+      </div>
+    </div>
+
+    <p class="texto-cuerpo">El proyecto se clasifica como un Sistema de Gestión de la Información (SGI) con arquitectura de escritorio, desarrollado específicamente para entornos de micronegocios. Su objetivo principal es administrar eficientemente los procesos críticos de la Paletería 3 Estrellas: inventario de productos, registro de ventas, compras a proveedores, gestión de clientes y generación de reportes.</p>
+
+    <p class="texto-cuerpo">Desde una perspectiva técnica, el sistema adopta una arquitectura de tres capas simplificada, donde la capa de presentación (Tkinter), la lógica de negocio (Python) y la capa de datos (MongoDB) trabajan de forma coordinada para ofrecer una experiencia fluida al usuario final.</p>
+
+    <h3 style="color:var(--verde-oscuro); margin: 28px 0 16px; font-size:16px;">Arquitectura del Sistema — Flujo de Datos</h3>
+    <div class="arquitectura">
+      <div class="arq-layer verde"><div class="emoji">👤</div><h4>USUARIO</h4><p>Persona que opera el sistema en la paletería</p></div>
+      <div class="arq-flecha">↕</div>
+      <div class="arq-layer"><div class="emoji">🖥️</div><h4>INTERFAZ TKINTER</h4><p>Ventanas, formularios, botones — capa visual</p></div>
+      <div class="arq-flecha">↕</div>
+      <div class="arq-layer"><div class="emoji">🐍</div><h4>PYTHON + PYMONGO</h4><p>Lógica del negocio y operaciones CRUD</p></div>
+      <div class="arq-flecha">↕</div>
+      <div class="arq-layer verde"><div class="emoji">🍃</div><h4>MONGODB</h4><p>Base de datos NoSQL — colecciones de documentos JSON</p></div>
+    </div>
+
+    <div class="cards-grid" style="margin-top:32px;">
+      <div class="card"><div class="card-icon">🐍</div><h3>Python 3.13</h3><p>Lenguaje principal. Lógica del sistema y procesamiento de datos.</p></div>
+      <div class="card"><div class="card-icon">🍃</div><h3>MongoDB</h3><p>Base de datos NoSQL. Almacena todos los documentos del negocio.</p></div>
+      <div class="card"><div class="card-icon">📦</div><h3>PyMongo</h3><p>Driver oficial que conecta Python con MongoDB de forma eficiente.</p></div>
+      <div class="card"><div class="card-icon">🖼️</div><h3>Tkinter</h3><p>Biblioteca estándar de Python para construir interfaces gráficas.</p></div>
+      <div class="card"><div class="card-icon">🧭</div><h3>MongoDB Compass</h3><p>GUI visual para administrar y explorar las colecciones de la BD.</p></div>
+      <div class="card"><div class="card-icon">💻</div><h3>Visual Studio Code</h3><p>IDE principal para edición, depuración y desarrollo del sistema.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 3: COMPARACIÓN -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="sec-comparacion" class="seccion">
+  <div class="contenido">
+    <div class="seccion-titulo">
+      <div class="num-circle">3</div>
+      <div>
+        <h2>Análisis y Comparación de Modelos de Organización de Datos</h2>
+        <p>SQL vs NoSQL: ¿cuál es la mejor opción para la Paletería 3 Estrellas?</p>
+      </div>
+    </div>
+
+    <p class="texto-cuerpo">Al diseñar un sistema de gestión, la elección del modelo de base de datos es fundamental. Tradicionalmente, se utilizan Sistemas de Gestión de Bases de Datos Relacionales (RDBMS) como MySQL o PostgreSQL. Sin embargo, este proyecto optó por un modelo NoSQL orientado a documentos con MongoDB. Esta decisión responde a las características propias del micronegocio: un catálogo de productos variable, necesidad de desarrollo ágil y una estructura de datos que puede evolucionar con el tiempo sin requerir migraciones complejas.</p>
+
+    <div class="tabla-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Característica</th>
+            <th>Modelo Relacional (SQL)</th>
+            <th>MongoDB (NoSQL)</th>
+            <th>Ventaja para Paletería</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Estructura de Datos</td><td>Tablas rígidas con filas y columnas</td><td>Colecciones flexibles de documentos JSON</td><td class="ventaja-mongo">MongoDB ✓</td></tr>
+          <tr><td>Esquema</td><td>Estricto. Migraciones complejas para cambios</td><td>Dinámico. Nuevos campos sin afectar otros documentos</td><td class="ventaja-mongo">MongoDB ✓</td></tr>
+          <tr><td>Relaciones</td><td>Claves foráneas y operaciones JOIN</td><td>Documentos embebidos o referencias</td><td>Depende del caso</td></tr>
+          <tr><td>Escalabilidad</td><td>Principalmente vertical (mejor hardware)</td><td>Horizontal (múltiples servidores)</td><td class="ventaja-mongo">MongoDB ✓</td></tr>
+          <tr><td>Curva de Aprendizaje</td><td>SQL estándar, ampliamente conocido</td><td>Sintaxis JSON, intuitiva para desarrolladores</td><td>Similar</td></tr>
+          <tr><td>Integridad ACID</td><td>Completa y estricta por defecto</td><td>Soportada desde MongoDB 4.0 con transacciones</td><td class="ventaja-sql">SQL ✓</td></tr>
+          <tr><td>Desarrollo Ágil</td><td>Requiere diseño previo detallado del esquema</td><td>Permite iterar rápidamente sin rediseñar la BD</td><td class="ventaja-mongo">MongoDB ✓</td></tr>
+          <tr><td>Catálogo Variable</td><td>Difícil de adaptar a productos con atributos distintos</td><td>Cada producto puede tener sus propios campos</td><td class="ventaja-mongo">MongoDB ✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 4: MONGODB -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="sec-mongodb" class="seccion">
+  <div class="contenido">
+    <div class="seccion-titulo">
+      <div class="num-circle">4</div>
+      <div>
+        <h2>Características y Herramientas Básicas de MongoDB</h2>
+        <p>Fundamentos de la base de datos NoSQL elegida para el proyecto</p>
+      </div>
+    </div>
+
+    <p class="texto-cuerpo">MongoDB es un sistema de gestión de bases de datos NoSQL de código abierto que utiliza documentos flexibles en lugar de tablas y filas para procesar y almacenar diversas formas de datos. Como solución NoSQL, no requiere un esquema rígido predefinido, lo que proporciona un modelo de almacenamiento elástico que permite a los desarrolladores almacenar y consultar tipos de datos multivariados con facilidad.</p>
+
+    <p class="texto-cuerpo">Los documentos de MongoDB, con formato BSON (Binary JSON), son las unidades básicas de datos. Dado que MongoDB emplea un diseño de esquema dinámico, los usuarios tienen una flexibilidad sin precedentes a la hora de crear registros de datos, consultar colecciones a través del pipeline de agregación y analizar grandes cantidades de información de manera eficiente.</p>
+
+    <div class="cards-grid">
+      <div class="card"><div class="card-icon">📄</div><h3>Esquema Dinámico</h3><p>Los documentos de una misma colección no necesitan tener la misma estructura. Permite evolucionar la aplicación sin migraciones costosas.</p></div>
+      <div class="card"><div class="card-icon">⚡</div><h3>Alto Rendimiento</h3><p>Operaciones de lectura y escritura muy rápidas gracias al almacenamiento en BSON y la indexación eficiente. Ideal para sistemas de punto de venta.</p></div>
+      <div class="card"><div class="card-icon">🔍</div><h3>Indexación Avanzada</h3><p>Soporta índices secundarios, geoespaciales, de texto completo y compuestos para optimizar cualquier tipo de consulta.</p></div>
+      <div class="card"><div class="card-icon">📊</div><h3>Aggregation Pipeline</h3><p>Framework poderoso para transformar y analizar datos en múltiples etapas, ideal para generar reportes de ventas y estadísticas del negocio.</p></div>
+      <div class="card"><div class="card-icon">🔄</div><h3>Alta Disponibilidad</h3><p>A través de Replica Sets, proporciona redundancia de datos y failover automático para garantizar la continuidad del negocio.</p></div>
+      <div class="card"><div class="card-icon">🌐</div><h3>Escalabilidad Horizontal</h3><p>Diseñado para distribuir datos en múltiples servidores (sharding), permitiendo crecer sin límites de hardware.</p></div>
+    </div>
+
+    <h3 style="color:var(--verde-oscuro); margin: 36px 0 16px; font-size:16px;">Herramientas del Ecosistema MongoDB Utilizadas en el Proyecto</h3>
+    <div class="tabla-wrapper">
+      <table>
+        <thead>
+          <tr><th>Herramienta</th><th>Tipo</th><th>Función en el Proyecto</th><th>Obligatorio</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>MongoDB Community Server</strong></td><td>Servidor</td><td>Motor principal de la base de datos. Almacena todas las colecciones del sistema.</td><td class="check">✅ Sí</td></tr>
+          <tr><td><strong>PyMongo</strong></td><td>Driver Python</td><td>Conecta la aplicación Python con MongoDB. Permite ejecutar todas las operaciones CRUD y el pipeline de agregación.</td><td class="check">✅ Sí</td></tr>
+          <tr><td><strong>MongoDB Compass</strong></td><td>GUI Visual</td><td>Permite explorar, visualizar y administrar las colecciones de forma gráfica sin usar la terminal.</td><td class="opcional">⚪ Opcional</td></tr>
+          <tr><td><strong>mongod (servicio)</strong></td><td>Proceso</td><td>Proceso del servidor MongoDB que debe estar activo en el sistema operativo para que la aplicación pueda conectarse.</td><td class="check">✅ Sí</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 5: COLECCIONES -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="sec-colecciones" class="seccion">
+  <div class="contenido">
+    <div class="seccion-titulo">
+      <div class="num-circle">5</div>
+      <div>
+        <h2>Propuesta Integral y Diseño de la Estructura de Información</h2>
+        <p>Las cinco colecciones MongoDB del sistema MicroAdmin Mongo</p>
+      </div>
+    </div>
+
+    <p class="texto-cuerpo">La propuesta de organización de la información se basa en estructurar los datos del micronegocio en entidades lógicas e independientes, pero interconectadas a través de la lógica de la aplicación. Se definen cinco colecciones principales que interactúan entre sí para proporcionar una visión completa del estado del negocio en tiempo real.</p>
+
+    <p class="texto-cuerpo">Cada colección almacena documentos en formato BSON. El campo <code style="background:#f0f9f1;color:var(--verde-oscuro);padding:2px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace">_id</code> de tipo ObjectId es generado automáticamente por MongoDB y actúa como identificador único de cada documento.</p>
+
+    <div class="col-grid">
+      <div class="col-card">
+        <div class="col-header"><h3>🛍️ Productos</h3></div>
+        <div class="col-field"><span class="field-name">_id</span><span class="field-type">ObjectId</span></div>
+        <div class="col-field"><span class="field-name">codigo</span><span class="field-type">String</span></div>
+        <div class="col-field"><span class="field-name">nombre</span><span class="field-type">String</span></div>
+        <div class="col-field"><span class="field-name">categoria</span><span class="field-type">String</span></div>
+        <div class="col-field"><span class="field-name">precio_compra</span><span class="field-type">Float</span></div>
+        <div class="col-field"><span class="field-name">precio_venta</span><span class="field-type">Float</span></div>
+        <div class="col-field"><span class="field-name">stock</span><span class="field-type">Integer</span></div>
+        <div class="col-field"><span class="field-name">stock_minimo</span><span class="field-type">Integer</span></div>
+        <div class="col-field"><span class="field-name">fecha_registro</span><span class="field-type">String</span></div>
+      </div>
+      <div class="col-card">
+        <div class="col-header"><h3>👤 Clientes</h3></div>
+        <div class="col-field"><span class="field-name">_id</span><span class="field-type">ObjectId</span></div>
+        <div class="col-field"><span class="field-name">nombre</span><span class="field-type">String</span></div>
+        <div class="col-field"><span class="field-name">telefono</span><span class="field-type">String</span></div>
+        <div class="col-field"><span class="field-name">correo</span><span class="field-type">String</span></div>
+        <div class="col-field"><span class="field-name">dirección</span><span class="field-type">String</span></div>
+        <div class="col-field"><span class="field-name">fecha_registro</span><span class="field-type">String</span></div>
+      </div>
+      <div class="col-card">
+        <div class="col-header"><h3>💰 Ventas</h3></div>
+        <div class="col-field"><span class="field-name">_id</span><span class="field-type">ObjectId</span></div>
+        <div class="col-field"><span class="field-name">folio</span><span class="field-type">String</span></div>
+        <div class="col-field"><span class="field-name">fecha</span><span class="field-type">String</span></div>
+        <div class="col-field"><span class="field-name">cliente</span><span class="field-type">String</span></div>
+        <div class="col-field"><span class="field-name">codigo</span><span class="field-type">String</span></div>
+        <div class="col-field"><span class="field-name">producto</span><span class="field-type">String</span></div>
+        <div class="col-field"><span class="field-name">cantidad</span><span class="field-type">Integer</span></div>
+        <div class="col-field"><span class="field-name">precio_venta</span><span class="field-type">Float</span></div>
+        <div class="col-field"><span class="field-name">total</span><span class="field-type">Float</span></div>
+      </div>
+      <div class="col-card">
+        <div class="col-header"><h3>🚚 Compras</h3></div>
+        <div class="col-field"><span class="field-name">_id</span><span class="field-type">ObjectId</span></div>
+        <div class="col-field"><span class="field-name">folio</span><span class="field-type">String</span></div>
+        <div class="col-field"><span class="field-name">fecha</span><span class="field-type">String</span></div>
+        <div class="col-field"><span class="field-name">proveedor</span><span class="field-type">String</span></div>
+        <div class="col-field"><span class="field-name">codigo</span><span class="field-type">String</span></div>
+        <div class="col-field"><span class="field-name">producto</span><span class="field-type">String</span></div>
+        <div class="col-field"><span class="field-name">cantidad</span><span class="field-type">Integer</span></div>
+        <div class="col-field"><span class="field-name">precio_compra</span><span class="field-type">Float</span></div>
+        <div class="col-field"><span class="field-name">total</span><span class="field-type">Float</span></div>
+      </div>
+      <div class="col-card">
+        <div class="col-header"><h3>📑 Gastos</h3></div>
+        <div class="col-field"><span class="field-name">_id</span><span class="field-type">ObjectId</span></div>
+        <div class="col-field"><span class="field-name">concepto</span><span class="field-type">String</span></div>
+        <div class="col-field"><span class="field-name">monto</span><span class="field-type">Float</span></div>
+        <div class="col-field"><span class="field-name">fecha</span><span class="field-type">String</span></div>
+        <div class="col-field"><span class="field-name">categoria</span><span class="field-type">String</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 6: CRUD -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="sec-crud" class="seccion">
+  <div class="contenido">
+    <div class="seccion-titulo">
+      <div class="num-circle">6</div>
+      <div>
+        <h2>Operaciones CRUD</h2>
+        <p>Crear, Leer, Actualizar y Eliminar documentos en MongoDB con Python</p>
+      </div>
+    </div>
+
+    <p class="texto-cuerpo">Las operaciones CRUD (Create, Read, Update, Delete) constituyen el núcleo funcional del sistema. A través de la librería PyMongo, Python interactúa directamente con las colecciones de MongoDB para gestionar todos los datos del negocio. Cada módulo del sistema implementa estas cuatro operaciones fundamentales.</p>
+
+    <div class="crud-tabs">
+      <button class="crud-tab create activo" onclick="mostrarCrud('create', this)">➕ CREATE — Insertar</button>
+      <button class="crud-tab read" onclick="mostrarCrud('read', this)">🔍 READ — Consultar</button>
+      <button class="crud-tab update" onclick="mostrarCrud('update', this)">✏️ UPDATE — Actualizar</button>
+      <button class="crud-tab delete" onclick="mostrarCrud('delete', this)">🗑️ DELETE — Eliminar</button>
+    </div>
+
+    <div id="crud-create" class="crud-content activo">
+      <p class="texto-cuerpo"><strong>CREATE — insert_one():</strong> Registra un nuevo documento en la colección MongoDB. El usuario llena el formulario en la interfaz Tkinter y hace clic en "Guardar". El sistema valida los campos y ejecuta insert_one() con el diccionario de datos.</p>
+      <div class="codigo-bloque">
+        <span class="codigo-label">Python</span>
+        <div class="codigo-titulo"># Ejemplo: Registrar un nuevo cliente</div>
+        <pre><span class="py-keyword">from</span> pymongo <span class="py-keyword">import</span> MongoClient
+
+conexion = ConexionMongo()
+clientes = conexion.obtener_coleccion(<span class="py-string">"clientes"</span>)
+
+<span class="py-comment"># Construir el documento con los datos del formulario</span>
+documento = {
+    <span class="py-string">"nombre"</span>:   var_nombre.get(),
+    <span class="py-string">"telefono"</span>: var_telefono.get(),
+    <span class="py-string">"correo"</span>:   var_correo.get(),
+    <span class="py-string">"dirección"</span>: var_direccion.get(),
+    <span class="py-string">"fecha_registro"</span>: datetime.now().strftime(<span class="py-string">"%Y-%m-%d"</span>)
+}
+
+<span class="py-comment"># Insertar el documento en la colección</span>
+resultado = clientes.insert_one(documento)
+<span class="py-func">print</span>(<span class="py-string">f"Cliente registrado con ID: {resultado.inserted_id}"</span>)</pre>
+      </div>
+    </div>
+
+    <div id="crud-read" class="crud-content">
+      <p class="texto-cuerpo"><strong>READ — find() / find_one():</strong> Consulta documentos de la colección. Se puede buscar por cualquier campo usando un diccionario de filtros. Ideal para búsquedas por nombre, código o folio.</p>
+      <div class="codigo-bloque">
+        <span class="codigo-label">Python</span>
+        <pre><span class="py-comment"># Buscar cliente por nombre</span>
+clientes = conexion.obtener_coleccion(<span class="py-string">"clientes"</span>)
+filtro = {<span class="py-string">"nombre"</span>: {<span class="py-string">"$regex"</span>: var_busqueda.get(), <span class="py-string">"$options"</span>: <span class="py-string">"i"</span>}}
+resultados = clientes.find(filtro)
+
+<span class="py-keyword">for</span> doc <span class="py-keyword">in</span> resultados:
+    <span class="py-func">print</span>(doc[<span class="py-string">"nombre"</span>], doc[<span class="py-string">"telefono"</span>])</pre>
+      </div>
+    </div>
+
+    <div id="crud-update" class="crud-content">
+      <p class="texto-cuerpo"><strong>UPDATE — update_one():</strong> Modifica un documento existente. Se utiliza el operador <code style="background:#f0f9f1;color:var(--verde-oscuro);padding:2px 6px;border-radius:4px">$set</code> para actualizar campos específicos sin tocar el resto del documento.</p>
+      <div class="codigo-bloque">
+        <span class="codigo-label">Python</span>
+        <pre><span class="py-comment"># Actualizar precio de producto y descontar stock</span>
+productos = conexion.obtener_coleccion(<span class="py-string">"productos"</span>)
+
+<span class="py-comment"># Actualizar precio</span>
+productos.update_one(
+    {<span class="py-string">"codigo"</span>: codigo_producto},
+    {<span class="py-string">"$set"</span>: {<span class="py-string">"precio_venta"</span>: nuevo_precio}}
+)
+
+<span class="py-comment"># Descontar stock al registrar venta</span>
+productos.update_one(
+    {<span class="py-string">"codigo"</span>: codigo_producto},
+    {<span class="py-string">"$inc"</span>: {<span class="py-string">"stock"</span>: -cantidad_vendida}}
+)</pre>
+      </div>
+    </div>
+
+    <div id="crud-delete" class="crud-content">
+      <p class="texto-cuerpo"><strong>DELETE — delete_one():</strong> Elimina un documento de la colección. Se identifica por su ObjectId o por un campo único como el código o folio.</p>
+      <div class="codigo-bloque">
+        <span class="codigo-label">Python</span>
+        <pre><span class="py-keyword">from</span> bson <span class="py-keyword">import</span> ObjectId
+
+<span class="py-comment"># Eliminar producto por su _id</span>
+productos = conexion.obtener_coleccion(<span class="py-string">"productos"</span>)
+resultado = productos.delete_one({<span class="py-string">"_id"</span>: ObjectId(id_seleccionado)})
+
+<span class="py-keyword">if</span> resultado.deleted_count > <span class="py-num">0</span>:
+    <span class="py-func">print</span>(<span class="py-string">"Producto eliminado correctamente"</span>)
+<span class="py-keyword">else</span>:
+    <span class="py-func">print</span>(<span class="py-string">"No se encontró el documento"</span>)</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 7: AGREGACIÓN -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="sec-agregacion" class="seccion">
+  <div class="contenido">
+    <div class="seccion-titulo">
+      <div class="num-circle">7</div>
+      <div>
+        <h2>Canalización de Agregación para el Análisis de Datos</h2>
+        <p>El Aggregation Pipeline de MongoDB para generar reportes del negocio</p>
+      </div>
+    </div>
+
+    <p class="texto-cuerpo">Para generar reportes y estadísticas avanzadas —como el total de ventas, los productos más vendidos o el control de inventario— MongoDB ofrece el Aggregation Pipeline. Este framework procesa los datos a través de múltiples etapas (stages) para transformarlos y resumirlos de manera eficiente, directamente en el servidor de base de datos.</p>
+
+    <div class="pipeline">
+      <div class="pipe-step"><div class="pipe-icon">📥</div><div class="pipe-name">Colección</div><div class="pipe-desc">Datos de entrada</div></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><div class="pipe-icon">🔎</div><div class="pipe-name">$match</div><div class="pipe-desc">Filtra documentos</div></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><div class="pipe-icon">📦</div><div class="pipe-name">$group</div><div class="pipe-desc">Agrupa y acumula</div></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><div class="pipe-icon">🔢</div><div class="pipe-name">$sort</div><div class="pipe-desc">Ordena resultados</div></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><div class="pipe-icon">✂️</div><div class="pipe-name">$limit</div><div class="pipe-desc">Limita cantidad</div></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><div class="pipe-icon">📤</div><div class="pipe-name">Resultado</div><div class="pipe-desc">Datos procesados</div></div>
+    </div>
+
+    <div class="codigo-bloque">
+      <span class="codigo-label">Python + PyMongo</span>
+      <pre><span class="py-comment"># ── REPORTE 1: Total de ventas por producto (más vendidos) ──</span>
+pipeline_mas_vendidos = [
+    {<span class="py-string">"$group"</span>: {
+        <span class="py-string">"_id"</span>: <span class="py-string">"$producto"</span>,
+        <span class="py-string">"total_vendido"</span>: {<span class="py-string">"$sum"</span>: <span class="py-string">"$cantidad"</span>},
+        <span class="py-string">"ingresos"</span>: {<span class="py-string">"$sum"</span>: <span class="py-string">"$total"</span>}
+    }},
+    {<span class="py-string">"$sort"</span>: {<span class="py-string">"total_vendido"</span>: -<span class="py-num">1</span>}},
+    {<span class="py-string">"$limit"</span>: <span class="py-num">5</span>}
+]
+mas_vendidos = db.ventas.aggregate(pipeline_mas_vendidos)
+
+<span class="py-comment"># ── REPORTE 2: Total de ingresos del mes actual ──</span>
+<span class="py-keyword">from</span> datetime <span class="py-keyword">import</span> datetime
+mes_actual = datetime.now().strftime(<span class="py-string">"%Y-%m"</span>)
+
+pipeline_ingresos = [
+    {<span class="py-string">"$match"</span>: {<span class="py-string">"fecha"</span>: {<span class="py-string">"$regex"</span>: mes_actual}}},
+    {<span class="py-string">"$group"</span>: {
+        <span class="py-string">"_id"</span>: <span class="py-keyword">None</span>,
+        <span class="py-string">"total_ingresos"</span>: {<span class="py-string">"$sum"</span>: <span class="py-string">"$total"</span>},
+        <span class="py-string">"num_ventas"</span>: {<span class="py-string">"$sum"</span>: <span class="py-num">1</span>}
+    }}
+]
+
+<span class="py-comment"># ── REPORTE 3: Productos con stock bajo ──</span>
+pipeline_stock_bajo = [
+    {<span class="py-string">"$match"</span>: {<span class="py-string">"$expr"</span>: {<span class="py-string">"$lte"</span>: [<span class="py-string">"$stock"</span>, <span class="py-string">"$stock_minimo"</span>]}}},
+    {<span class="py-string">"$project"</span>: {
+        <span class="py-string">"nombre"</span>: <span class="py-num">1</span>, <span class="py-string">"stock"</span>: <span class="py-num">1</span>,
+        <span class="py-string">"stock_minimo"</span>: <span class="py-num">1</span>, <span class="py-string">"categoria"</span>: <span class="py-num">1</span>
+    }},
+    {<span class="py-string">"$sort"</span>: {<span class="py-string">"stock"</span>: <span class="py-num">1</span>}}
+]</pre>
+    </div>
+
+    <div class="tabla-wrapper" style="margin-top:28px;">
+      <table>
+        <thead>
+          <tr><th>Etapa (Stage)</th><th>Operador</th><th>Descripción</th><th>Uso en Paletería</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>$match</strong></td><td>Filtro</td><td>Filtra documentos que cumplen una condición, como un operador WHERE en SQL.</td><td>Filtrar ventas por mes o por producto específico.</td></tr>
+          <tr><td><strong>$group</strong></td><td>Agrupación</td><td>Agrupa documentos por un campo y aplica acumuladores ($sum, $avg, $count).</td><td>Calcular total de ventas o ingresos por producto.</td></tr>
+          <tr><td><strong>$sort</strong></td><td>Ordenamiento</td><td>Ordena los documentos resultantes de forma ascendente (1) o descendente (-1).</td><td>Mostrar los productos más vendidos en orden.</td></tr>
+          <tr><td><strong>$limit</strong></td><td>Paginación</td><td>Limita el número de documentos que pasan a la siguiente etapa.</td><td>Mostrar solo el Top 5 de productos más vendidos.</td></tr>
+          <tr><td><strong>$project</strong></td><td>Proyección</td><td>Selecciona qué campos incluir o excluir en el resultado final.</td><td>Mostrar solo nombre, stock y stock_mínimo en alertas.</td></tr>
+          <tr><td><strong>$expr</strong></td><td>Expresión</td><td>Permite comparar campos del mismo documento entre sí.</td><td>Detectar productos donde stock ≤ stock_mínimo.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 8: PYTHON / CONEXIÓN -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="sec-python" class="seccion">
+  <div class="contenido">
+    <div class="seccion-titulo">
+      <div class="num-circle">8</div>
+      <div>
+        <h2>Conexión de Aplicaciones Python con MongoDB (PyMongo)</h2>
+        <p>Arquitectura de conexión y módulo central del sistema</p>
+      </div>
+    </div>
+
+    <p class="texto-cuerpo">La integración entre Python y MongoDB se realiza a través de PyMongo, el driver oficial que proporciona una API completa para interactuar con el servidor MongoDB. En el sistema MicroAdmin Mongo, esta conexión se centraliza en una única clase <code style="background:#f0f9f1;color:var(--verde-oscuro);padding:2px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace">ConexionMongo</code>, siguiendo el patrón de diseño orientado a objetos (OOP). Esta arquitectura garantiza que todos los módulos del sistema compartan la misma instancia de conexión.</p>
+
+    <div class="codigo-bloque">
+      <span class="codigo-label">conexion.py</span>
+      <pre><span class="py-comment"># conexion.py — Módulo central de conexión a MongoDB</span>
+<span class="py-keyword">from</span> pymongo <span class="py-keyword">import</span> MongoClient
+
+<span class="py-keyword">class</span> <span class="py-class">ConexionMongo</span>:
+    <span class="py-keyword">def</span> <span class="py-func">__init__</span>(self):
+        <span class="py-comment"># Conecta al servidor MongoDB local en puerto 27017</span>
+        self.cliente = MongoClient(<span class="py-string">"mongodb://localhost:27017/"</span>)
+        <span class="py-comment"># Selecciona (o crea) la base de datos automáticamente</span>
+        self.db = self.cliente[<span class="py-string">"Proyecto_MicroAdminMongo"</span>]
+
+    <span class="py-keyword">def</span> <span class="py-func">obtener_coleccion</span>(self, nombre):
+        <span class="py-comment"># Retorna la colección; si no existe, MongoDB la crea</span>
+        <span class="py-keyword">return</span> self.db[nombre]
+
+
+<span class="py-comment"># ── Uso en cada módulo del sistema ──</span>
+conexion  = ConexionMongo()
+clientes  = conexion.obtener_coleccion(<span class="py-string">"clientes"</span>)
+productos = conexion.obtener_coleccion(<span class="py-string">"productos"</span>)
+ventas    = conexion.obtener_coleccion(<span class="py-string">"ventas"</span>)</pre>
+    </div>
+
+    <h3 style="color:var(--verde-oscuro); margin: 36px 0 16px; font-size:16px;">Pasos de Instalación y Configuración del Entorno</h3>
+    <div class="pasos-lista">
+      <div class="paso"><div class="paso-num">1</div><div><h4>Instalar Python 3.10+ <span class="badge-req">✅ Requerido</span></h4><p>Descargar de python.org — activar "Add Python to PATH"</p></div></div>
+      <div class="paso"><div class="paso-num">2</div><div><h4>Instalar MongoDB Community 6.0+ <span class="badge-req">✅ Requerido</span></h4><p>Descargar e instalar como servicio de Windows</p></div></div>
+      <div class="paso"><div class="paso-num">3</div><div><h4>Descomprimir el proyecto <span class="badge-req">✅ Requerido</span></h4><p>Extraer MicroadminMongo.zip en carpeta accesible</p></div></div>
+      <div class="paso"><div class="paso-num">4</div><div><h4>Instalar PyMongo <span class="badge-req">✅ Requerido</span></h4><p>pip install pymongo</p></div></div>
+      <div class="paso"><div class="paso-num">5</div><div><h4>Instalar MongoDB Compass <span class="badge-opt">⚪ Opcional</span></h4><p>Descargar desde mongodb.com/products/compass</p></div></div>
+      <div class="paso"><div class="paso-num">6</div><div><h4>Ejecutar el sistema <span class="badge-req">✅ Requerido</span></h4><p>python mainmenuprincipal.py</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 9: SISTEMA -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="sec-sistema" class="seccion">
+  <div class="contenido">
+    <div class="seccion-titulo">
+      <div class="num-circle">9</div>
+      <div>
+        <h2>Desarrollo del Sistema de Gestión — Paletería 3 Estrellas</h2>
+        <p>Módulos, flujo operativo y funcionalidades del sistema MicroAdmin Mongo</p>
+      </div>
+    </div>
+
+    <p class="texto-cuerpo">El sistema MicroAdmin Mongo integra todos los conceptos anteriores en una aplicación funcional y robusta. La interfaz gráfica, desarrollada con Tkinter, está diseñada para ser accesible a personal no técnico. Consta de un "Panel Principal" con acceso directo a los cinco módulos del sistema, cada uno con sus propias funcionalidades CRUD y reportes específicos.</p>
+
+    <p class="texto-cuerpo">Una de las características más importantes del sistema es la <strong>automatización del inventario</strong>: al registrar una venta, el stock del producto se descuenta automáticamente; al registrar una compra, el stock aumenta. Esto elimina la necesidad de actualizar el inventario manualmente y reduce significativamente los errores operativos.</p>
+
+    <div class="modulos-grid">
+      <div class="modulo-card"><h3>🛍️ Módulo Productos</h3><p>CRUD completo del catálogo. Alertas visuales automáticas cuando el stock cae por debajo del mínimo establecido. Búsqueda por código o nombre.</p></div>
+      <div class="modulo-card"><h3>🚚 Módulo Compras</h3><p>Registro de abastecimiento a proveedores. Folio y fecha generados automáticamente. Actualización automática del stock al confirmar la compra.</p></div>
+      <div class="modulo-card"><h3>💰 Módulo Ventas</h3><p>Punto de venta simplificado. Selección de producto desde desplegable. Descuento automático del stock al registrar cada venta.</p></div>
+      <div class="modulo-card"><h3>👤 Módulo Clientes</h3><p>CRM básico con directorio de clientes. Búsqueda en tiempo real por nombre. Registro de datos de contacto y fecha de alta.</p></div>
+      <div class="modulo-card"><h3>📊 Módulo Reportes</h3><p>Dashboard con tarjetas de resumen. Botones de color para: Total Ventas (verde), Total Compras (azul), Stock Bajo (ámbar), Más Vendidos (morado), Gastos (rojo).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SECCIÓN 10: PRUEBAS -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="sec-pruebas" class="seccion">
+  <div class="contenido">
+    <div class="seccion-titulo">
+      <div class="num-circle">10</div>
+      <div>
+        <h2>Pruebas Realizadas y Conclusiones</h2>
+        <p>Validación del sistema y aprendizajes del equipo de desarrollo</p>
+      </div>
+    </div>
+
+    <div class="tabla-wrapper">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Caso de Prueba</th><th>Módulo</th><th>Operación</th><th>Resultado</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Registrar nuevo producto</td><td>Productos</td><td>CREATE</td><td><span class="resultado-ok">✅ Correcto</span></td></tr>
+          <tr><td>2</td><td>Actualizar precio de producto</td><td>Productos</td><td>UPDATE</td><td><span class="resultado-ok">✅ Correcto</span></td></tr>
+          <tr><td>3</td><td>Eliminar producto existente</td><td>Productos</td><td>DELETE</td><td><span class="resultado-ok">✅ Correcto</span></td></tr>
+          <tr><td>4</td><td>Registrar nuevo cliente</td><td>Clientes</td><td>CREATE</td><td><span class="resultado-ok">✅ Correcto</span></td></tr>
+          <tr><td>5</td><td>Buscar cliente por nombre</td><td>Clientes</td><td>READ</td><td><span class="resultado-ok">✅ Correcto</span></td></tr>
+          <tr><td>6</td><td>Registrar venta — descuenta stock</td><td>Ventas</td><td>CREATE + UPDATE</td><td><span class="resultado-ok">✅ Correcto</span></td></tr>
+          <tr><td>7</td><td>Registrar compra — aumenta stock</td><td>Compras</td><td>CREATE + UPDATE</td><td><span class="resultado-ok">✅ Correcto</span></td></tr>
+          <tr><td>8</td><td>Generar reporte Total Ventas</td><td>Reportes</td><td>AGGREGATE</td><td><span class="resultado-ok">✅ Correcto</span></td></tr>
+          <tr><td>9</td><td>Alerta stock bajo</td><td>Productos</td><td>READ + AGGREGATE</td><td><span class="resultado-ok">✅ Correcto</span></td></tr>
+          <tr><td>10</td><td>Conexión a MongoDB</td><td>Sistema</td><td>CONNECT</td><td><span class="resultado-ok">✅ Correcto</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="color:var(--verde-oscuro); margin: 36px 0 16px; font-size:16px;">Problemas Encontrados y Soluciones Implementadas</h3>
+    <div class="tabla-wrapper">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Problema</th><th>Causa</th><th>Solución Implementada</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Conexión rechazada al iniciar el sistema</td><td>Servicio MongoDB inactivo</td><td>Verificar que mongod esté activo. Activar en Servicios de Windows.</td></tr>
+          <tr><td>2</td><td>Registros guardados con campos vacíos</td><td>Sin validación de formularios</td><td>Implementar validaciones en todos los formularios antes de ejecutar insert_one().</td></tr>
+          <tr><td>3</td><td>Inventario no se actualizaba al vender</td><td>Faltaba operación de actualización</td><td>Agregar update_one() con operador $inc para descontar stock tras cada venta.</td></tr>
+          <tr><td>4</td><td>AttributeError: objeto sin atributo 'tabla'</td><td>Orden incorrecto de inicialización</td><td>Corregir orden en __init__(): crear widgets antes de llamar métodos que los usan.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="concl-grid" style="margin-top:32px;">
+      <div class="concl-card"><div class="icon">🍃</div><h3>MongoDB NoSQL en la Práctica</h3><p>Almacenamiento flexible en JSON sin esquemas rígidos. Ideal para datos en constante cambio como inventario y ventas de un micronegocio.</p></div>
+      <div class="concl-card"><div class="icon">🐍</div><h3>Python + PyMongo</h3><p>Integración sencilla y eficiente. Una sola clase ConexionMongo centraliza el acceso a todas las colecciones del sistema.</p></div>
+      <div class="concl-card"><div class="icon">📚</div><h3>Aprendizajes del Equipo</h3><p>Programación OOP aplicada, diseño de BD NoSQL, GUI con Tkinter, operaciones CRUD reales y organización modular de proyectos.</p></div>
+      <div class="concl-card"><div class="icon">🚀</div><h3>Ventajas NoSQL Confirmadas</h3><p>Escalabilidad horizontal, rapidez en consultas, creación automática de colecciones y estructura adaptable al crecimiento del negocio.</p></div>
+    </div>
+
+    <div style="background:var(--blanco); border:1px solid var(--gris-borde); border-radius:12px; padding:24px; margin-top:32px; text-align:center; box-shadow:var(--sombra);">
+      <p style="color:var(--verde-oscuro); font-weight:700; margin-bottom:8px;">Equipo de Desarrollo</p>
+      <p style="color:var(--gris-texto); font-size:14px;">Zadquiel Alexander Flores González · Jonathan Consuelo Galván · Bersalet Alondra Trujillo Manzo · Magali Nieto Santillán</p>
+      <p style="color:var(--gris-texto); font-size:13px; margin-top:12px;"><strong style="color:var(--verde-oscuro)">Docente:</strong> Sonia Arlette Sánchez Gasca &nbsp;|&nbsp; <strong style="color:var(--verde-oscuro)">Institución:</strong> CECyTEM — Colegio de Estudios Científicos y Tecnológicos del Estado de México &nbsp;|&nbsp; <strong style="color:var(--verde-oscuro)">Grupo:</strong> 403, 4.º Semestre, Programación &nbsp;|&nbsp; <strong style="color:var(--verde-oscuro)">Fecha:</strong> 24 de junio de 2026</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>🍦 <strong>MicroAdmin Mongo — Paletería 3 Estrellas</strong></p>
+  <p>CECyTEM · Grupo 403 · 4.º Semestre · Programación · 2026</p>
+  <p>Desarrollado con <strong>Python 3.13</strong> + <strong>MongoDB</strong> + <strong>Tkinter</strong> + <strong>PyMongo</strong></p>
+</footer>
+
+<script>
+  function mostrar(id, btn) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('activa'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('activo'));
+    document.getElementById('sec-' + id).classList.add('activa');
+    btn.classList.add('activo');
+    window.scrollTo(0, 0);
+  }
+
+  function mostrarCrud(tipo, btn) {
+    document.querySelectorAll('.crud-content').forEach(c => c.classList.remove('activo'));
+    document.querySelectorAll('.crud-tab').forEach(b => b.classList.remove('activo'));
+    document.getElementById('crud-' + tipo).classList.add('activo');
+    btn.classList.add('activo');
+  }
+</script>
+</body>
+</html>
